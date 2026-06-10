@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>未来鹅 FutureGoose</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: #f6f8fb;
+      color: #172033;
+    }
+    header {
+      padding: 18px 8%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(255,255,255,.92);
+      border-bottom: 1px solid #e5e7eb;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      backdrop-filter: blur(10px);
+    }
+    .logo { font-weight: 800; font-size: 22px; }
+    nav a {
+      margin-left: 22px;
+      color: #4b5563;
+      text-decoration: none;
+      font-size: 14px;
+    }
+    .hero {
+      padding: 82px 8%;
+      display: grid;
+      grid-template-columns: 1.08fr .92fr;
+      gap: 42px;
+      align-items: center;
+      background: linear-gradient(135deg, #eef6ff 0%, #ffffff 55%, #f5f3ff 100%);
+    }
+    .badge {
+      display: inline-flex;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: #eaf2ff;
+      color: #1d4ed8;
+      font-weight: 700;
+      font-size: 14px;
+      margin-bottom: 16px;
+    }
+    .hero h1 {
+      font-size: 48px;
+      line-height: 1.15;
+      margin: 0 0 20px;
+      letter-spacing: -1px;
+    }
+    .hero p {
+      font-size: 18px;
+      line-height: 1.8;
+      color: #4b5563;
+      margin: 0;
+    }
+    .btn {
+      display: inline-block;
+      margin-top: 24px;
+      padding: 14px 24px;
+      background: #2563eb;
+      color: white;
+      border-radius: 999px;
+      text-decoration: none;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 10px 26px rgba(37, 99, 235, .20);
+    }
+    .btn.secondary {
+      background: white;
+      color: #2563eb;
+      border: 1px solid #bfdbfe;
+      box-shadow: none;
+      margin-left: 10px;
+    }
+    .hero-card, .panel {
+      background: white;
+      padding: 28px;
+      border-radius: 26px;
+      box-shadow: 0 20px 60px rgba(15, 23, 42, 0.08);
+    }
+    .hero-card h3 { margin-top: 0; }
+    .question {
+      padding: 13px 14px;
+      margin: 10px 0;
+      background: #f8fafc;
+      border: 1px solid #e5e7eb;
+      border-radius: 14px;
+      color: #374151;
+    }
+    section { padding: 64px 8%; }
+    h2 { font-size: 32px; margin: 0 0 12px; }
+    .desc { color: #6b7280; margin: 0 0 28px; line-height: 1.7; }
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      background: white;
+      padding: 28px;
+      border-radius: 24px;
+      box-shadow: 0 12px 40px rgba(15, 23, 42, 0.06);
+    }
+    label { display: block; font-weight: 700; margin-bottom: 8px; }
+    select, input, textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid #d1d5db;
+      font-size: 15px;
+      outline: none;
+    }
+    textarea { min-height: 92px; resize: vertical; }
+    .full { grid-column: 1 / -1; }
+    .result {
+      margin-top: 28px;
+      display: none;
+      background: white;
+      border-radius: 24px;
+      padding: 28px;
+      box-shadow: 0 12px 40px rgba(15, 23, 42, 0.06);
+    }
+    .result.active { display: block; }
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin-top: 24px;
+    }
+    .mini-card {
+      background: #f9fafb;
+      padding: 20px;
+      border-radius: 18px;
+      border: 1px solid #e5e7eb;
+    }
+    .mini-card h3 { margin-top: 0; }
+    .chat-box {
+      background: white;
+      border-radius: 24px;
+      padding: 20px;
+      box-shadow: 0 12px 40px rgba(15, 23, 42, 0.06);
+      min-height: 760px;
+    }
+    iframe {
+      width: 100%;
+      height: 720px;
+      min-height: 700px;
+      border: 1px solid #e5e7eb;
+      border-radius: 20px;
+      background: white;
+    }
+    .fallback {
+      margin-top: 12px;
+      color: #6b7280;
+      font-size: 14px;
+      line-height: 1.7;
+    }
+    .tools {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+    .tool-card {
+      background: white;
+      padding: 28px;
+      border-radius: 24px;
+      box-shadow: 0 12px 40px rgba(15, 23, 42, 0.06);
+    }
+    .tool-card p { color: #4b5563; line-height: 1.7; }
+    .roadmap {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-top: 24px;
+    }
+    .roadmap div {
+      background: white;
+      border: 1px solid #e5e7eb;
+      border-radius: 18px;
+      padding: 20px;
+    }
+    .roadmap strong { display: block; margin-bottom: 8px; color: #1d4ed8; }
+    footer {
+      padding: 32px 8%;
+      color: #6b7280;
+      font-size: 14px;
+      border-top: 1px solid #e5e7eb;
+      background: white;
+      line-height: 1.8;
+    }
+    @media (max-width: 900px) {
+      .hero, .form-grid, .cards, .tools, .roadmap { grid-template-columns: 1fr; }
+      .hero h1 { font-size: 36px; }
+      nav { display: none; }
+      .btn.secondary { display: block; margin-left: 0; width: fit-content; }
+      section, .hero, header, footer { padding-left: 6%; padding-right: 6%; }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="logo">未来鹅 FutureGoose</div>
+    <nav>
+      <a href="#diagnosis">成长诊断</a>
+      <a href="#roadmap">分年级路线</a>
+      <a href="#chat">AI 陪伴</a>
+      <a href="#tools">求职工具</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div>
+        <div class="badge">AI 职业成长陪伴体 Demo</div>
+        <h1>从大一到校招，陪你一步步看清未来。</h1>
+        <p>未来鹅面向在校大学生，帮助你理解互联网行业、探索岗位方向、规划成长路径、优化简历表达，并进行模拟面试复盘。</p>
+        <a class="btn" href="#diagnosis">开始成长诊断</a>
+        <a class="btn secondary" href="#chat">直接和未来鹅聊聊</a>
+      </div>
+
+      <div class="hero-card">
+        <h3>你可以问未来鹅：</h3>
+        <div class="question">大一新生如何了解互联网行业？</div>
+        <div class="question">大二计算机专业适合探索哪些岗位？</div>
+        <div class="question">大三如何准备腾讯实习？</div>
+        <div class="question">我的简历怎么改更适合产品岗？</div>
+      </div>
+    </section>
+
+    <section id="diagnosis">
+      <h2>成长诊断</h2>
+      <p class="desc">填写你的基本情况，生成一张专属“未来鹅成长卡”。</p>
+
+      <div class="form-grid">
+        <div>
+          <label>你的年级</label>
+          <select id="grade">
+            <option value="大一">大一</option>
+            <option value="大二">大二</option>
+            <option value="大三">大三</option>
+            <option value="大四">大四</option>
+            <option value="研究生">研究生</option>
+          </select>
+        </div>
+
+        <div>
+          <label>你的专业</label>
+          <input id="major" placeholder="例如：计算机、新闻传播、工商管理" />
+        </div>
+
+        <div>
+          <label>感兴趣方向</label>
+          <select id="direction">
+            <option value="暂不清楚">暂不清楚</option>
+            <option value="技术">技术</option>
+            <option value="产品">产品</option>
+            <option value="运营">运营</option>
+            <option value="设计">设计</option>
+            <option value="市场">市场</option>
+            <option value="职能">职能</option>
+          </select>
+        </div>
+
+        <div>
+          <label>已有经历</label>
+          <input id="experience" placeholder="例如：课程项目、社团、比赛、实习" />
+        </div>
+
+        <div class="full">
+          <label>当前最大的困惑</label>
+          <textarea id="problem" placeholder="例如：不知道适合什么岗位、简历没有亮点、不了解腾讯实习"></textarea>
+        </div>
+
+        <div class="full">
+          <button class="btn" onclick="generateCard()">生成成长卡</button>
+        </div>
+      </div>
+
+      <div id="result" class="result">
+        <h2>你的未来鹅成长卡</h2>
+        <p id="summary"></p>
+
+        <div class="cards">
+          <div class="mini-card">
+            <h3>推荐探索方向</h3>
+            <p id="recommend"></p>
+          </div>
+
+          <div class="mini-card">
+            <h3>当前重点</h3>
+            <p id="focus"></p>
+          </div>
+
+          <div class="mini-card">
+            <h3>7 天行动</h3>
+            <p id="action"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="roadmap">
+      <h2>分年级成长路线</h2>
+      <p class="desc">未来鹅不会把所有学生都推向“立刻投递”，而是根据不同阶段提供不同陪伴。</p>
+      <div class="roadmap">
+        <div><strong>大一：行业认知期</strong>了解互联网行业、腾讯业务、岗位类型，建立初步职业地图。</div>
+        <div><strong>大二：方向探索期</strong>连接专业、兴趣和岗位方向，积累课程项目、比赛和表达材料。</div>
+        <div><strong>大三：实习准备期</strong>聚焦目标岗位，优化简历，复盘项目，开始模拟面试。</div>
+        <div><strong>大四/研究生：求职冲刺期</strong>完成岗位匹配、投递节奏管理、面试复盘和心态支持。</div>
+      </div>
+    </section>
+
+    <section id="chat">
+      <h2>AI 职业成长陪伴</h2>
+      <p class="desc">和未来鹅继续聊：岗位认知、成长计划、简历优化、模拟面试都可以。</p>
+
+      <div class="chat-box">
+        <!-- v2：这里改用 /chat/ 访问链接，不再使用 /chatbot/，并保留下方备用打开按钮 -->
+        <div style="padding: 40px; text-align: center; background: #f8fafc; border-radius: 20px; border: 1px solid #e5e7eb;">
+          <h3>进入未来鹅 AI 职业成长陪伴体</h3>
+          <p style="color: #6b7280; line-height: 1.8;">
+            点击下方按钮，进入完整的 AI 对话页面。你可以咨询岗位认知、成长计划、简历优化和模拟面试。
+          </p>
+          <a
+            class="btn"
+            href="https://udify.app/chat/Vtx2WVrKr4OPkpRf"
+            target="_blank"
+            rel="noopener">
+            打开未来鹅智能体
+          </a>
+        </div>
+        <div class="fallback">
+          如果聊天窗口无法加载，可以点击：
+          <a href="https://udify.app/chat/Vtx2WVrKr4OPkpRf" target="_blank" rel="noopener">在新窗口打开未来鹅智能体</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="tools">
+      <h2>求职工具箱</h2>
+      <p class="desc">把高年级学生最需要的能力做成两个高频工具。</p>
+
+      <div class="tools">
+        <div class="tool-card">
+          <h3>简历诊所</h3>
+          <p>从岗位匹配度、经历量化程度、表达清晰度、亮点可信度、面试追问风险五个维度诊断简历。</p>
+          <button class="btn" onclick="copyResumePrompt()">复制简历诊断指令</button>
+        </div>
+
+        <div class="tool-card">
+          <h3>模拟面试</h3>
+          <p>选择目标岗位后，未来鹅将扮演面试官进行 5 轮追问，并在结束后生成复盘报告。</p>
+          <button class="btn" onclick="copyInterviewPrompt()">复制模拟面试指令</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    本 Demo 为“未来鹅”大学生职业成长 AI 陪伴体原型。涉及招聘岗位、流程、时间等信息，请以腾讯校招官网最新公告为准。
+  </footer>
+
+  <script>
+    function generateCard() {
+      const grade = document.getElementById("grade").value;
+      const major = document.getElementById("major").value || "你的专业";
+      const direction = document.getElementById("direction").value;
+      const experience = document.getElementById("experience").value || "已有经历";
+      const problem = document.getElementById("problem").value || "职业方向不清晰";
+
+      let stage = "";
+      let focus = "";
+      let action = "";
+
+      if (grade === "大一") {
+        stage = "行业认知期";
+        focus = "先建立对互联网行业、腾讯业务和岗位类型的基础认知，不急着投递。";
+        action = "本周了解 3 个腾讯业务，整理 1 份岗位认知笔记。";
+      } else if (grade === "大二") {
+        stage = "方向探索期";
+        focus = "把专业、兴趣和岗位方向连接起来，开始积累项目和表达材料。";
+        action = "本周拆解 1 个产品或技术项目，写成 STAR 案例。";
+      } else if (grade === "大三") {
+        stage = "实习准备期";
+        focus = "聚焦目标岗位，补齐简历、项目复盘和面试表达。";
+        action = "本周完成 1 版简历优化，并进行 1 次模拟面试。";
+      } else {
+        stage = "求职冲刺期";
+        focus = "围绕目标岗位做简历精修、面试训练和投递节奏管理。";
+        action = "本周完成岗位匹配表、简历定稿和 2 次模拟面试。";
+      }
+
+      const recommend = direction === "暂不清楚"
+        ? "建议先探索技术、产品、运营三个基础方向，再根据专业和经历收敛。"
+        : `建议优先探索「${direction}」方向，并结合「${major}」背景寻找匹配岗位。`;
+
+      document.getElementById("summary").innerText =
+        `你目前处于「${stage}」。结合你的专业「${major}」、经历「${experience}」和困惑「${problem}」，未来鹅建议你先完成阶段性能力补齐，再进入下一步求职准备。`;
+
+      document.getElementById("recommend").innerText = recommend;
+      document.getElementById("focus").innerText = focus;
+      document.getElementById("action").innerText = action;
+
+      document.getElementById("result").classList.add("active");
+      document.getElementById("result").scrollIntoView({ behavior: "smooth" });
+    }
+
+    function copyResumePrompt() {
+      const text = `请你作为腾讯校园招聘简历辅导官，帮我诊断下面这份简历。
+请从岗位匹配度、经历量化程度、表达清晰度、亮点可信度、面试追问风险五个维度评分。
+注意：不要编造经历，只能基于我已有内容优化表达。
+这是我的简历：
+【请在这里粘贴简历】`;
+
+      navigator.clipboard.writeText(text).then(() => {
+        alert("简历诊断指令已复制，请粘贴到未来鹅对话框中。");
+      });
+    }
+
+    function copyInterviewPrompt() {
+      const text = `请你扮演腾讯校园招聘面试官，对我进行一场模拟面试。
+目标岗位：【请填写岗位方向，例如产品、运营、技术、设计】
+规则：
+1. 每次只问一个问题。
+2. 总共进行 5 轮追问。
+3. 每轮根据我的回答继续追问。
+4. 面试结束后，请从逻辑表达、岗位理解、项目深度、沟通表达、改进建议五个维度复盘。`;
+
+      navigator.clipboard.writeText(text).then(() => {
+        alert("模拟面试指令已复制，请粘贴到未来鹅对话框中。");
+      });
+    }
+  </script>
+</body>
+</html>
